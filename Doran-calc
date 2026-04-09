@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doran Rat Calc</title>
+    <style>
+        body { font-family: sans-serif; background: #1a1a1a; color: white; display: flex; flex-direction: column; align-items: center; padding: 20px; }
+        .card { background: #2a2a2a; padding: 20px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.5); width: 100%; max-width: 350px; text-align: center; }
+        .stat-box { font-size: 3rem; font-weight: bold; margin: 20px 0; color: #4caf50; }
+        .control-group { margin-bottom: 20px; }
+        .label { font-size: 1.2rem; margin-bottom: 10px; display: block; }
+        .controls { display: flex; justify-content: center; align-items: center; gap: 20px; }
+        button { width: 60px; height: 60px; font-size: 1.5rem; border-radius: 50%; border: none; background: #444; color: white; cursor: pointer; }
+        button:active { background: #666; }
+        .count { font-size: 2rem; width: 50px; }
+        .formula { font-size: 0.8rem; color: #888; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h2>Rat Colony + Doran</h2>
+        
+        <div class="control-group">
+            <span class="label">Total Rats (N)</span>
+            <div class="controls">
+                <button onclick="change('rats', -1)">-</button>
+                <span id="rats-count" class="count">1</span>
+                <button onclick="change('rats', 1)">+</button>
+            </div>
+        </div>
+
+        <div class="control-group">
+            <span class="label">+1/+1 Tokens (T)</span>
+            <div class="controls">
+                <button onclick="change('tokens', -1)">-</button>
+                <span id="tokens-count" class="count">0</span>
+                <button onclick="change('tokens', 1)">+</button>
+            </div>
+        </div>
+
+        <hr style="border: 0.5px solid #444;">
+
+        <div class="label">Final Stats (Attacking)</div>
+        <div id="result" class="stat-box">3 / 2</div>
+        
+        <div class="formula">
+            Doran X = <span id="x-val">1</span><br>
+            Base: <span id="base-stats">2/1</span>
+        </div>
+    </div>
+
+    <script>
+        let rats = 1;
+        let tokens = 0;
+
+        function change(type, amt) {
+            if (type === 'rats') rats = Math.max(1, rats + amt);
+            if (type === 'tokens') tokens = Math.max(0, tokens + amt);
+            update();
+        }
+
+        function update() {
+            document.getElementById('rats-count').innerText = rats;
+            document.getElementById('tokens-count').innerText = tokens;
+
+            // Math Logic
+            let p = 2 + (rats - 1) + tokens;
+            let t = 1 + tokens;
+            let x = p - t; // Simplifies to 'rats' when tokens are 0
+
+            let finalP = p + x;
+            let finalT = t + x;
+
+            document.getElementById('result').innerText = `${finalP} / ${finalT}`;
+            document.getElementById('x-val').innerText = x;
+            document.getElementById('base-stats').innerText = `${p}/${t}`;
+        }
+    </script>
+</body>
+</html>
